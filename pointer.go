@@ -1,0 +1,89 @@
+package schema
+
+import (
+	"reflect"
+
+	"github.com/alumigo/schema/addressable"
+)
+
+type Pointer struct {
+	composeType
+	element Node
+	//ComposeMetadata
+}
+
+func NewPointer(reflectType reflect.Type) (*Pointer, bool) {
+
+	if reflectType.Kind() != reflect.Pointer {
+
+		return nil, false
+	}
+
+	element, ok := NewAuto(reflectType.Elem())
+	if !ok {
+		return nil, false
+	}
+
+	return &Pointer{
+		composeType: NewComposeType(reflectType),
+		element:     element,
+	}, true
+}
+
+func (this *Pointer) Unwrap() any {
+
+	return this.element
+}
+
+func (this *Pointer) Element() Node {
+
+	return this.element
+}
+
+func (this *Pointer) ConcreteNode() Node {
+
+	return this.element
+}
+
+func (this *Pointer) Create() any {
+
+	return reflect.New(this.composeType.Type().Elem()).Interface()
+}
+
+func (this *Pointer) New() reflect.Value {
+
+	element := reflect.New(this.composeType.Type()).Elem()
+	element.Set(this.element.New())
+	return element
+}
+
+func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+
+	result, _ = NewPointer(reflect.PointerTo(
+		this.element.FieldModify(skips, fn).Type(),
+	))
+
+	return
+}
+
+func (this *Pointer) OptionRecursive(visitors ...Option) (err error) {
+
+	err = this.Option(visitors...)
+	if err != nil {
+		return
+	}
+
+	return this.element.OptionRecursive(visitors...)
+
+}
+
+func (this *Pointer) Option(visitors ...Option) error {
+
+	return Observers(visitors).Observe(this)
+}
+
+func (this *Pointer) Address(f reflect.Value) (addressable.Addressable, error) {
+
+	return addressable.NewPointerFromReflectValue(f)
+
+}

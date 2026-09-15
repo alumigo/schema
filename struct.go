@@ -1,0 +1,114 @@
+package schema
+
+import (
+	"reflect"
+
+	"github.com/alumigo/schema/addressable"
+	"github.com/samber/lo"
+)
+
+type Struct struct {
+	composeType
+	fields []Field
+}
+
+func NewStruct(reflectType reflect.Type) (*Struct, bool) {
+
+	if reflectType.Kind() != reflect.Struct {
+
+		return nil, false
+	}
+
+	result := &Struct{
+		composeType: NewComposeType(reflectType),
+	}
+
+	result.fields = FieldAuto(result)
+	return result, true
+}
+
+func (this *Struct) Fields(onlyExported bool) []Field {
+
+	fields := this.fields
+
+	if onlyExported {
+		fields = lo.Filter(fields, func(item Field, index int) bool {
+			return item.Field().IsExported()
+		})
+	}
+
+	return fields
+}
+
+func (this *Struct) FieldLength() int {
+
+	return len(this.fields)
+}
+
+func (this *Struct) ConcreteNode() Node {
+
+	return this
+}
+
+func (this *Struct) Field(index int) Field {
+
+	return this.fields[index]
+}
+
+func (this *Struct) Create() any {
+
+	return reflect.New(this.composeType.Type()).Elem().Interface()
+}
+
+func (this *Struct) New() reflect.Value {
+
+	return reflect.New(this.composeType.Type())
+}
+
+func (this *Struct) OptionRecursive(visitors ...Option) (err error) {
+
+	err = this.Option(visitors...)
+	if err != nil {
+		return
+	}
+
+	for _, field := range this.fields {
+
+		err = field.OptionRecursive(visitors...)
+		if err != nil {
+			return
+		}
+	}
+
+	return
+
+}
+func (this *Struct) Option(visitors ...Option) error {
+
+	return Observers(visitors).Observe(this)
+
+}
+
+func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+
+	for _, skip := range skips {
+		if this.Type() == skip {
+			return this
+		}
+	}
+
+	fields := make([]reflect.StructField, 0, len(this.fields))
+	for _, field := range this.fields {
+
+		fields = append(fields, field.FieldModify(skips, fn).(Field).Field())
+	}
+
+	result, _ = NewStruct(reflect.StructOf(fields))
+	return
+}
+
+func (this *Struct) Address(f reflect.Value) (addressable.Addressable, error) {
+
+	return addressable.NewPointerFromReflectValue(f)
+
+}
