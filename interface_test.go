@@ -18,10 +18,10 @@ func TestInterface(t *testing.T) {
 		assert.True(t, ok)
 	}
 
-	iface, ok := schema.(*Interface)
+	iface, ok := node.(*Interface)
 	assert.True(t, ok)
 
-	_, ok = schema.New().Interface().(*json.Unmarshaler)
+	_, ok = node.New().Interface().(*json.Unmarshaler)
 	assert.True(t, ok)
 
 	_, ok = iface.Create().(json.Unmarshaler)

@@ -15,7 +15,6 @@ type EmbeddedPtrField struct {
 	field   Field
 
 	*FieldComposeIndex
-	//*FieldComposeField
 }
 
 func NewEmbeddedPtrField(

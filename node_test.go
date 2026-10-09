@@ -7,12 +7,12 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/alumigo/schema/addressable"
+	"github.com/fatih/structtag"
 	"github.com/gookit/goutil/reflects"
 	"github.com/stretchr/testify/assert"
 )
 
-type TestStruct struct {
+type NodeTestStruct struct {
 	Uint32 uint32 `json:"-"`
 	TestAnonymous
 	*TestAnonymousPtr
@@ -58,11 +58,11 @@ var source = `
 
 func TestNode(t *testing.T) {
 
-	data, ok := NewAuto(reflects.TypeOf(TestStruct{}))
+	data, ok := NewAuto(reflects.TypeOf(NodeTestStruct{}))
 	if !ok {
 		t.Error("not ok")
 	}
-	original := TestStruct{}
+	original := NodeTestStruct{}
 	err := json.Unmarshal([]byte(source), &original)
 	if err != nil {
 		t.Error(err)
@@ -85,7 +85,7 @@ func TestNode(t *testing.T) {
 		return field
 	})
 
-	placeholder := &TestStruct{}
+	placeholder := &NodeTestStruct{}
 
 	newType := newTagType.Type()
 
@@ -103,54 +103,121 @@ func TestNode(t *testing.T) {
 
 func TestAddress(t *testing.T) {
 
-	node, ok := NewAuto(reflects.TypeOf(TestStruct{}))
+	node, ok := NewAuto(reflects.TypeOf(NodeTestStruct{}))
 	if !ok {
 		t.Error("not ok")
 	}
 
-	instance := &TestStruct{
+	instance := &NodeTestStruct{
 		TestAnonymousPtr: &TestAnonymousPtr{},
 	}
 	instanceRV := reflect.ValueOf(instance).Elem()
 
-	str := schema.(*Struct)
+	str := node.(*Struct)
 
-	result, ok := str.Field(0).Address(instanceRV)
-	assert.True(t, ok)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.Uint32))
-	assert.True(t, ok)
+	t.Run("Field Uint32", func(t *testing.T) {
 
-	result, ok = str.Field(1).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.TestAnonymous))
-	assert.True(t, ok)
+		result, err := str.Field(0).Address(instanceRV)
+		assert.NoError(t, err)
 
-	//result, ok = str.Field(1).Pointer(instanceRV)
-	//assert.Equal(t, result, NewPointerX(&instance.TestAnonymous.AnonString))
-	//assert.True(t, ok)
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.Uint32))
+		assert.True(t, ptrOk)
 
-	result, ok = str.Field(2).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.TestAnonymous.AnonString))
-	assert.True(t, ok)
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.Uint32).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
 
-	result, ok = str.Field(3).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.TestAnonymousPtr))
-	assert.True(t, ok)
+	t.Run("Field TestAnonymous", func(t *testing.T) {
 
-	result, ok = str.Field(4).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.TestAnonymousPtr.AnonStringPtr))
-	assert.True(t, ok)
+		result, err := str.Field(1).Address(instanceRV)
+		assert.NoError(t, err)
 
-	result, ok = str.Field(5).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.NoTag))
-	assert.True(t, ok)
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.TestAnonymous))
+		assert.True(t, ptrOk)
 
-	result, ok = str.Field(6).Address(instanceRV)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.private))
-	assert.True(t, ok)
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.TestAnonymous).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
 
-	result, ok = str.Field(7).Address(instanceRV)
-	assert.True(t, ok)
-	assert.Equal(t, result, addressable.NewPointerX(&instance.Sub))
+	t.Run("Field TestAnonymous.AnonString", func(t *testing.T) {
+
+		result, err := str.Field(2).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.TestAnonymous.AnonString))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.TestAnonymous.AnonString).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
+
+	t.Run("Field TestAnonymousPtr", func(t *testing.T) {
+
+		result, err := str.Field(3).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.TestAnonymousPtr))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.TestAnonymousPtr).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
+
+	t.Run("Field TestAnonymousPtr.AnonStringPtr", func(t *testing.T) {
+
+		result, err := str.Field(4).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.TestAnonymousPtr.AnonStringPtr))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.TestAnonymousPtr.AnonStringPtr).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
+
+	t.Run("Field NoTag", func(t *testing.T) {
+
+		result, err := str.Field(5).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.NoTag))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.NoTag).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
+
+	t.Run("Field private", func(t *testing.T) {
+
+		result, err := str.Field(6).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.private))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.private).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
+
+	t.Run("Field Sub", func(t *testing.T) {
+
+		result, err := str.Field(7).Address(instanceRV)
+		assert.NoError(t, err)
+
+		ptrResult, ptrOk := NewPointer(reflect.TypeOf(&instance.Sub))
+		assert.True(t, ptrOk)
+
+		address, addressErr := ptrResult.Address(reflect.ValueOf(&instance.Sub).Elem())
+		assert.NoError(t, addressErr)
+		assert.Equal(t, result, address)
+	})
 
 	// type
 	assert.Equal(t, str.Field(0).Type(), reflect.TypeOf(instance.Uint32))
@@ -166,20 +233,20 @@ func TestAddress(t *testing.T) {
 
 func TestAssign(t *testing.T) {
 
-	node, ok := NewAuto(reflects.TypeOf(TestStruct{}))
+	node, ok := NewAuto(reflects.TypeOf(NodeTestStruct{}))
 	if !ok {
 		t.Error("not ok")
 	}
 
-	expect := &TestStruct{
+	expect := &NodeTestStruct{
 		TestAnonymousPtr: &TestAnonymousPtr{},
 	}
-	instance := &TestStruct{
+	instance := &NodeTestStruct{
 		TestAnonymousPtr: &TestAnonymousPtr{},
 	}
 
 	instanceRV := reflect.ValueOf(instance).Elem()
-	str := schema.(*Struct)
+	str := node.(*Struct)
 
 	assert.Equal(t, expect, instance)
 
@@ -240,7 +307,7 @@ func TestAssign(t *testing.T) {
 			defer func() {
 				if r := recover(); r != nil {
 					expect.private = false
-					assert.Equal(t, r, "reflect.StdValue.Interface: cannot return value obtained from unexported field or method")
+					assert.Equal(t, r, "reflect.Value.Interface: cannot return value obtained from unexported field or method")
 				}
 			}()
 

@@ -1,11 +1,12 @@
 package embedded
 
 import (
+	"testing"
+
+	"github.com/alumigo/schema"
 	"github.com/alumigo/schema/addressable"
 	"github.com/gookit/goutil/reflects"
 	"github.com/stretchr/testify/assert"
-
-	"testing"
 )
 
 type TestValidatorStruct struct {
