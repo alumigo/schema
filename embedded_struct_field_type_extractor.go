@@ -1,18 +1,17 @@
-package embedded
+package schema
 
 import (
-	"github.com/alumigo/schema"
 	"github.com/alumigo/schema/addressable"
 )
 
-func ResolverStructField[T addressable.Addressable](
+func EmbeddedStructFieldTypeExtractor[T addressable.Addressable](
 	factories func(any) ([]T, bool),
-	handler func(schema.Node, T) error,
+	handler func(Node, T) error,
 ) Option {
 
-	return func(n schema.Node) error {
+	return func(n Node) error {
 
-		StrNode, ok := n.(schema.StructNode)
+		StrNode, ok := n.(StructNode)
 		if !ok {
 			return nil
 		}
@@ -27,7 +26,7 @@ func ResolverStructField[T addressable.Addressable](
 			}
 		}
 
-		structs := map[string]schema.Field{}
+		structs := map[string]Field{}
 
 		for _, f := range StrNode.Fields(true) {
 

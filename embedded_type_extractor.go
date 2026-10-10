@@ -1,16 +1,15 @@
-package embedded
+package schema
 
 import (
-	"github.com/alumigo/schema"
 	"github.com/alumigo/schema/addressable"
 )
 
-func ResolverType[T addressable.Addressable](
+func EmbeddedTypeExtractor[T addressable.Addressable](
 	addrFactories func(any) ([]T, bool),
-	handler func(schema.Node, T) error,
+	handler func(Node, T) error,
 ) Option {
 
-	return func(n schema.Node) error {
+	return func(n Node) error {
 
 		value := n.New()
 		options, ok := addrFactories(value.Interface())

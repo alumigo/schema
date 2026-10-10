@@ -24,7 +24,11 @@ type Node interface {
 
 	FieldModify([]reflect.Type, WithFieldParam) Node
 	ConcreteNode() Node
+
+	// Option option functions to the current Node.
+	// current implementation only for modifying struct field tag name
 	Option(...Option) error
+	// OptionRecursive apply Option recursively
 	OptionRecursive(...Option) error
 }
 

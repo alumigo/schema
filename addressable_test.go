@@ -1,9 +1,8 @@
-package embedded
+package schema
 
 import (
 	"testing"
 
-	"github.com/alumigo/schema"
 	"github.com/alumigo/schema/addressable"
 	"github.com/gookit/goutil/reflects"
 	"github.com/stretchr/testify/assert"
@@ -81,16 +80,16 @@ func NodeAddressableTestValidatorStruct(data any) ([]addressable.Value, bool) {
 func TestAddressableField(t *testing.T) {
 
 	var data TestValidatorStruct
-	n, ok := schema.NewAuto(reflects.TypeOf(&data).Elem())
+	n, ok := NewAuto(reflects.TypeOf(&data).Elem())
 	if !ok {
 		assert.True(t, ok)
 	}
 
 	result := map[string]any{}
 
-	err := n.OptionRecursive(ResolverStructField(NodeAddressableTestValidatorStruct, func(n schema.Node, a addressable.Value) error {
+	err := n.OptionRecursive(EmbeddedStructFieldTypeExtractor(NodeAddressableTestValidatorStruct, func(n Node, a addressable.Value) error {
 
-		field, ok := n.(schema.Field)
+		field, ok := n.(Field)
 		if !ok {
 			return nil
 		}
@@ -112,14 +111,14 @@ func TestAddressableField(t *testing.T) {
 func TestAddressableType(t *testing.T) {
 
 	var data TestValidatorStruct
-	n, ok := schema.NewAuto(reflects.TypeOf(&data).Elem())
+	n, ok := NewAuto(reflects.TypeOf(&data).Elem())
 	if !ok {
 		assert.True(t, ok)
 	}
 
 	var result any
 
-	err := n.OptionRecursive(ResolverType(NodeAddressableTestValidatorStruct, func(n schema.Node, a addressable.Value) error {
+	err := n.OptionRecursive(EmbeddedTypeExtractor(NodeAddressableTestValidatorStruct, func(n Node, a addressable.Value) error {
 
 		result = a.Value()
 		return nil
