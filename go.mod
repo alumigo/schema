@@ -11,12 +11,13 @@ replace (
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
 	github.com/alumigo/http_server => ../http_server
-	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/sonic => ../sonic
 	github.com/alumigo/strings => ../strings
+	github.com/alumigo/template => ../template
+	github.com/alumigo/translator => ../translator
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
 	github.com/alumigo/wrapper => ../wrapper
