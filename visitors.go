@@ -2,7 +2,7 @@ package schema
 
 type Observers []Option
 
-func (this Observers) Observe(node Node) error {
+func (this Observers) Observe(node Schema) error {
 
 	for _, o := range this {
 

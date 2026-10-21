@@ -1,6 +1,6 @@
 package schema
 
-func NodeType[T any](node Node, fn func(T)) {
+func NodeType[T any](node Schema, fn func(T)) {
 
 	values := [...]any{
 		node.New().Interface(),

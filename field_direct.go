@@ -8,7 +8,7 @@ import (
 
 type FieldDirect struct {
 	parent  *Struct
-	element Node
+	element Schema
 
 	*FieldComposeField
 	*FieldComposeIndex
@@ -41,7 +41,7 @@ func NewFieldDirect(
 
 }
 
-func (this *FieldDirect) ConcreteNode() Node {
+func (this *FieldDirect) ConcreteNode() Schema {
 
 	return this
 }
@@ -70,7 +70,7 @@ func (this *FieldDirect) New() reflect.Value {
 	return this.element.New()
 }
 
-func (this *FieldDirect) Element() Node {
+func (this *FieldDirect) Element() Schema {
 
 	return this.element
 }
@@ -97,7 +97,7 @@ func (this *FieldDirect) StructRef(target reflect.Value) any {
 
 }
 
-func (this *FieldDirect) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *FieldDirect) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	node := this.element.FieldModify(skips, fn)
 

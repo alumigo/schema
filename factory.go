@@ -2,11 +2,11 @@ package schema
 
 import "reflect"
 
-type Factory func(reflect.Type) (Node, bool)
+type Factory func(reflect.Type) (Schema, bool)
 
-func ToFactory[N Node](f func(reflect.Type) (N, bool)) Factory {
+func ToFactory[N Schema](f func(reflect.Type) (N, bool)) Factory {
 
-	return func(t reflect.Type) (Node, bool) {
+	return func(t reflect.Type) (Schema, bool) {
 		return f(t)
 	}
 }

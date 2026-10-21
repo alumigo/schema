@@ -8,40 +8,40 @@ import (
 
 type ApplyOption interface {
 	addressable.Addressable
-	Apply(bind Node) error
+	Apply(bind Schema) error
 }
 
 type SchemaContainer interface {
-	Schema() Node
+	Schema() Schema
 }
 
-type Node interface {
+type Schema interface {
 	Address(reflect.Value) (addressable.Addressable, error)
 
 	Type() reflect.Type
 	Create() any
 	New() reflect.Value
 
-	FieldModify([]reflect.Type, WithFieldParam) Node
-	ConcreteNode() Node
+	FieldModify([]reflect.Type, WithFieldParam) Schema
+	ConcreteNode() Schema
 
-	// Option option functions to the current Node.
+	// Option option functions to the current Schema.
 	// current implementation only for modifying struct field tag name
 	Option(...Option) error
 	// OptionRecursive apply Option recursively
 	OptionRecursive(...Option) error
 }
 
-type Option = func(node Node) error
+type Option = func(node Schema) error
 
 type AddressableOption interface {
 	Identifier() string
-	Apply(node Node) error
+	Apply(node Schema) error
 }
 type WithFieldParam = func(reflect.StructField) reflect.StructField
 
 type Field interface {
-	ElementNode
+	ElementSchema
 
 	Index() int
 
@@ -52,19 +52,19 @@ type Field interface {
 	SetNames(names []string)
 }
 
-type StructNode interface {
-	Node
+type StructSchema interface {
+	Schema
 	Fields(onlyExported bool) []Field
 	FieldLength() int
 	Field(int) Field
 }
 
-type ElementNode interface {
-	Node
-	Element() Node
+type ElementSchema interface {
+	Schema
+	Element() Schema
 }
 
-type MapNode interface {
-	ElementNode
-	Key() Node
+type MapSchema interface {
+	ElementSchema
+	Key() Schema
 }

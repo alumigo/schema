@@ -6,12 +6,12 @@ import (
 
 func EmbeddedStructFieldTypeExtractor[T addressable.Addressable](
 	factories func(any) ([]T, bool),
-	handler func(Node, T) error,
+	handler func(Schema, T) error,
 ) Option {
 
-	return func(n Node) error {
+	return func(n Schema) error {
 
-		StrNode, ok := n.(StructNode)
+		StrNode, ok := n.(StructSchema)
 		if !ok {
 			return nil
 		}

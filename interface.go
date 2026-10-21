@@ -37,7 +37,7 @@ func (this *Interface) New() reflect.Value {
 	return reflect.New(this.composeType.Type())
 }
 
-func (this *Interface) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *Interface) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	return this
 
@@ -55,7 +55,7 @@ func (this *Interface) Option(visitors ...Option) (err error) {
 
 }
 
-func (this *Interface) ConcreteNode() Node {
+func (this *Interface) ConcreteNode() Schema {
 
 	return this
 }

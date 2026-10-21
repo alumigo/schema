@@ -8,7 +8,7 @@ import (
 
 type Slice struct {
 	composeType
-	element Node
+	element Schema
 }
 
 func NewSlice(
@@ -31,7 +31,7 @@ func NewSlice(
 	}, true
 }
 
-func (this *Slice) Element() Node {
+func (this *Slice) Element() Schema {
 
 	return this.element
 }
@@ -48,7 +48,7 @@ func (this *Slice) New() reflect.Value {
 	return rv
 }
 
-func (this *Slice) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+func (this *Slice) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
 
 	result, _ = NewSlice(reflect.SliceOf(this.element.FieldModify(skips, fn).Type()))
 	return
@@ -71,7 +71,7 @@ func (this *Slice) Option(visitors ...Option) error {
 
 }
 
-func (this *Slice) ConcreteNode() Node {
+func (this *Slice) ConcreteNode() Schema {
 
 	return this
 }

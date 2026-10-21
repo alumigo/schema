@@ -8,7 +8,7 @@ import (
 
 type Embedded struct {
 	parent  *Struct
-	element Node
+	element Schema
 	*FieldComposeIndex
 	*FieldComposeName
 	*FieldComposeField
@@ -43,7 +43,7 @@ func NewEmbedded(
 	return []Field{result}
 }
 
-func (this *Embedded) ConcreteNode() Node {
+func (this *Embedded) ConcreteNode() Schema {
 
 	return this
 }
@@ -63,7 +63,7 @@ func (this *Embedded) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
-func (this *Embedded) Element() Node {
+func (this *Embedded) Element() Schema {
 
 	return this.element
 }
@@ -99,7 +99,7 @@ func (this *Embedded) StructRef(target reflect.Value) any {
 	return target.Field(this.index).Addr().Interface()
 }
 
-func (this *Embedded) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *Embedded) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	node := this.element.FieldModify(skips, fn)
 

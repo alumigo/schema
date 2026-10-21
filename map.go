@@ -8,8 +8,8 @@ import (
 
 type Map struct {
 	composeType
-	element Node
-	key     Node
+	element Schema
+	key     Schema
 }
 
 func NewMap(reflectType reflect.Type) (*Map, bool) {
@@ -36,17 +36,17 @@ func NewMap(reflectType reflect.Type) (*Map, bool) {
 	return result, true
 }
 
-func (this *Map) Element() Node {
+func (this *Map) Element() Schema {
 
 	return this.element
 }
 
-func (this *Map) ConcreteNode() Node {
+func (this *Map) ConcreteNode() Schema {
 
 	return this
 }
 
-func (this *Map) Key() Node {
+func (this *Map) Key() Schema {
 
 	return this.key
 }
@@ -65,7 +65,7 @@ func (this *Map) New() reflect.Value {
 	return rv
 }
 
-func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
 
 	result, _ = NewMap(reflect.MapOf(
 		this.key.FieldModify(skips, fn).Type(),

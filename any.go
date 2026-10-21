@@ -32,7 +32,7 @@ func NewAny(reflectType reflect.Type) (*Any, bool) {
 	}, true
 }
 
-func (this *Any) ConcreteNode() Node {
+func (this *Any) ConcreteNode() Schema {
 
 	return this
 }
@@ -56,7 +56,7 @@ func (this *Any) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
-func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Node {
+func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
 
 	return this
 

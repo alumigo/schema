@@ -11,7 +11,7 @@ import (
 type EmbeddedPtrField struct {
 	parent *Struct
 
-	element Node
+	element Schema
 	field   Field
 
 	*FieldComposeIndex
@@ -35,7 +35,7 @@ func NewEmbeddedPtrField(
 		return nil
 	}
 
-	str, ok := ptr.Element().(StructNode)
+	str, ok := ptr.Element().(StructSchema)
 	if !ok {
 		return nil
 	}
@@ -72,7 +72,7 @@ func (this *EmbeddedPtrField) SetNames(names []string) {
 	this.field.SetNames(names)
 }
 
-func (this *EmbeddedPtrField) ConcreteNode() Node {
+func (this *EmbeddedPtrField) ConcreteNode() Schema {
 
 	return this
 }
@@ -112,12 +112,12 @@ func (this *EmbeddedPtrField) Type() reflect.Type {
 	return this.field.Type()
 }
 
-func (this *EmbeddedPtrField) Element() Node {
+func (this *EmbeddedPtrField) Element() Schema {
 
 	return this.element
 }
 
-func (this *EmbeddedPtrField) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *EmbeddedPtrField) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	self := *this
 	self.field = this.field.FieldModify(skips, fn).(Field)

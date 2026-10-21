@@ -2,9 +2,9 @@ package option
 
 import "github.com/alumigo/schema"
 
-func NodeOf[Node schema.Node](fn func(Node) error) schema.Option {
+func NodeOf[Node schema.Schema](fn func(Node) error) schema.Option {
 
-	return func(bind schema.Node) error {
+	return func(bind schema.Schema) error {
 
 		target, ok := bind.(Node)
 		if ok {

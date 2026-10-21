@@ -2,7 +2,7 @@ package schema
 
 import "reflect"
 
-func NewAuto(reflectType reflect.Type) (Node, bool) {
+func NewAuto(reflectType reflect.Type) (Schema, bool) {
 
 	for _, f := range Factories() {
 		result, ok := f(reflectType)

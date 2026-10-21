@@ -8,7 +8,7 @@ import (
 
 type Array struct {
 	composeType
-	element Node
+	element Schema
 	size    int
 }
 
@@ -30,7 +30,7 @@ func NewArray(reflectType reflect.Type) (*Array, bool) {
 	}, true
 }
 
-func (this *Array) Element() Node {
+func (this *Array) Element() Schema {
 
 	return this.element
 }
@@ -45,7 +45,7 @@ func (this *Array) New() reflect.Value {
 	return reflect.New(this.composeType.Type())
 }
 
-func (this *Array) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+func (this *Array) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
 
 	result, _ = NewArray(reflect.ArrayOf(
 		this.size,
@@ -54,7 +54,7 @@ func (this *Array) FieldModify(skips []reflect.Type, fn WithFieldParam) (result 
 	return
 }
 
-func (this *Array) ConcreteNode() Node {
+func (this *Array) ConcreteNode() Schema {
 
 	return this
 }

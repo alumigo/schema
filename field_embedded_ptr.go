@@ -8,7 +8,7 @@ import (
 
 type EmbeddedPtr struct {
 	parent  *Struct
-	element Node
+	element Schema
 
 	*FieldComposeField
 	*FieldComposeIndex
@@ -44,7 +44,7 @@ func NewEmbeddedPtr(
 
 	return []Field{result}
 }
-func (this *EmbeddedPtr) ConcreteNode() Node {
+func (this *EmbeddedPtr) ConcreteNode() Schema {
 
 	return this
 }
@@ -64,7 +64,7 @@ func (this *EmbeddedPtr) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
-func (this *EmbeddedPtr) Element() Node {
+func (this *EmbeddedPtr) Element() Schema {
 
 	return this.element
 }
@@ -84,7 +84,7 @@ func (this *EmbeddedPtr) Type() reflect.Type {
 	return this.field.Type
 }
 
-func (this *EmbeddedPtr) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *EmbeddedPtr) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	node := this.element.FieldModify(skips, fn)
 

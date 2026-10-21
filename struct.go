@@ -45,7 +45,7 @@ func (this *Struct) FieldLength() int {
 	return len(this.fields)
 }
 
-func (this *Struct) ConcreteNode() Node {
+func (this *Struct) ConcreteNode() Schema {
 
 	return this
 }
@@ -89,7 +89,7 @@ func (this *Struct) Option(visitors ...Option) error {
 
 }
 
-func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
 
 	for _, skip := range skips {
 		if this.Type() == skip {

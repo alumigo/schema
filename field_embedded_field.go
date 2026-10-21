@@ -11,7 +11,7 @@ import (
 type EmbeddedField struct {
 	parent  *Struct
 	field   Field
-	element Node
+	element Schema
 	//index   int
 	//*FieldComposeField
 	*FieldComposeIndex
@@ -70,7 +70,7 @@ func (this *EmbeddedField) SetNames(names []string) {
 	this.field.SetNames(names)
 }
 
-func (this *EmbeddedField) ConcreteNode() Node {
+func (this *EmbeddedField) ConcreteNode() Schema {
 
 	return this
 }
@@ -85,7 +85,7 @@ func (this *EmbeddedField) New() reflect.Value {
 	return this.element.New()
 }
 
-func (this *EmbeddedField) Element() Node {
+func (this *EmbeddedField) Element() Schema {
 
 	return this.element
 }
@@ -95,7 +95,7 @@ func (this *EmbeddedField) Type() reflect.Type {
 	return this.field.Type()
 }
 
-func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	self := *this
 	self.field = this.field.FieldModify(skips, fn).(Field)

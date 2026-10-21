@@ -8,7 +8,7 @@ import (
 
 type Pointer struct {
 	composeType
-	element Node
+	element Schema
 	//ComposeMetadata
 }
 
@@ -35,12 +35,12 @@ func (this *Pointer) Unwrap() any {
 	return this.element
 }
 
-func (this *Pointer) Element() Node {
+func (this *Pointer) Element() Schema {
 
 	return this.element
 }
 
-func (this *Pointer) ConcreteNode() Node {
+func (this *Pointer) ConcreteNode() Schema {
 
 	return this.element
 }
@@ -57,7 +57,7 @@ func (this *Pointer) New() reflect.Value {
 	return element
 }
 
-func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Node) {
+func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
 
 	result, _ = NewPointer(reflect.PointerTo(
 		this.element.FieldModify(skips, fn).Type(),

@@ -12,7 +12,7 @@ type Primitive[T any] struct {
 	composeType
 }
 
-func NewPrimitive(reflectType reflect.Type) (Node, bool) {
+func NewPrimitive(reflectType reflect.Type) (Schema, bool) {
 
 	compose := NewComposeType(reflectType)
 
@@ -57,7 +57,7 @@ func (this *Primitive[T]) Create() any {
 	return v
 }
 
-func (this *Primitive[T]) ConcreteNode() Node {
+func (this *Primitive[T]) ConcreteNode() Schema {
 
 	return this
 }
@@ -77,7 +77,7 @@ func (this *Primitive[T]) New() reflect.Value {
 	return reflect.New(reflect.TypeFor[T]())
 }
 
-func (this *Primitive[T]) FieldModify(skips []reflect.Type, fn WithFieldParam) Node {
+func (this *Primitive[T]) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
 
 	return this
 
