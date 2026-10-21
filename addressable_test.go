@@ -45,38 +45,6 @@ func NodeAddressableTestValidatorStruct(data any) ([]addressable.Value, bool) {
 	return target.EmbeddedOption(), true
 }
 
-//
-//func NodeAddressable[T addressable.Addressable](
-//	n schema.Node,
-//	addrFactories func(any) ([]T, bool),
-//) ([]T, error) {
-//
-//	var ok bool
-//	var options []T
-//	value := n.New()
-//	options, ok = addrFactories(value.Interface())
-//	if !ok {
-//		options, ok = addrFactories(value.Elem().Interface())
-//		if !ok {
-//			return nil, nil
-//		}
-//	}
-//
-//	addressable, ok := n.Address(value.Elem())
-//	if !ok {
-//		return nil, nil
-//	}
-//
-//	var results []T
-//	for _, option := range options {
-//		if option.Identifier() == addressable.Identifier() {
-//			results = append(results, option)
-//		}
-//	}
-//
-//	return results, nil
-//}
-
 func TestAddressableField(t *testing.T) {
 
 	var data TestValidatorStruct
