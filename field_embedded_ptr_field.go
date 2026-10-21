@@ -4,7 +4,6 @@ import (
 	"reflect"
 
 	"github.com/alumigo/schema/addressable"
-	//"github.com/alumigo/value/schema"
 	"github.com/gookit/goutil/arrutil"
 )
 
@@ -42,16 +41,13 @@ func NewEmbeddedPtrField(
 
 	return arrutil.Map(str.Fields(true), func(item Field) (Field, bool) {
 
-		//item := value.Value
 		node, ok2 := NewAuto(item.Type())
 
 		return &EmbeddedPtrField{
 			FieldComposeIndex: NewFieldComposeIndex(field.Index[0]),
-			//FieldComposeField: NewFieldComposeField(field),
-			parent: s,
-			field:  item,
-			//index:   field.Index[0],
-			element: node,
+			parent:            s,
+			field:             item,
+			element:           node,
 		}, ok2
 	})
 

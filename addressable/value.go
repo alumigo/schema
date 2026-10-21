@@ -19,8 +19,3 @@ func (v *StdValue[P, T]) Value() any {
 
 	return v.value
 }
-
-func (v *StdValue[P, T]) ValueT() T {
-
-	return v.value
-}

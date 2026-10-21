@@ -37,8 +37,6 @@ func NewEmbeddedField(
 
 	return arrutil.Map(fields.Fields(true), func(item Field) (Field, bool) {
 
-		//item := value.Value
-
 		node, ok2 := NewAuto(item.Type())
 
 		return &EmbeddedField{

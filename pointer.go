@@ -9,7 +9,6 @@ import (
 type Pointer struct {
 	composeType
 	element Schema
-	//ComposeMetadata
 }
 
 func NewPointer(reflectType reflect.Type) (*Pointer, bool) {

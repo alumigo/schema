@@ -83,10 +83,6 @@ func (this *Primitive[T]) FieldModify(skips []reflect.Type, fn WithFieldParam) S
 
 }
 
-//func (this *Primitive[T]) FieldAssignKey(fn AssignFieldParam) {
-//
-//}
-
 func (this *Primitive[T]) FieldModifiedByAddress(fn []lo.Entry[reflect.Value, func(Field)]) {
 
 }
@@ -96,10 +92,3 @@ func (this *Primitive[T]) Address(f reflect.Value) (addressable.Addressable, err
 	return addressable.NewPointerFromReflectValue(f)
 
 }
-
-//func (this *Primitive[T]) Schema() schema.Schema {
-//
-//	return schema.Schema{
-//		Reflection: this.reflectType,
-//	}
-//}

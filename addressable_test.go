@@ -21,16 +21,6 @@ func (this *TestValidatorStruct) EmbeddedOption() []addressable.Value {
 		addressable.NewValue(this, "Struct value"),
 
 		addressable.NewValue(&this.Primitive, "Primitive value"),
-
-		//NewOption(&this.Slice, Validator[[]int](
-		//	validator.NewSliceItem[int](validator.NewMinimum(0, true)),
-		//	validator.NewSliceLength[int](validator.NewMaximum(5, true)),
-		//)),
-		//
-		//NewOption(&this.Map, Validator[[]int](
-		//	validator.NewSliceItem[int](validator.NewMinimum(0, true)),
-		//	validator.NewSliceLength[int](validator.NewMaximum(5, true)),
-		//)),
 	}
 }
 

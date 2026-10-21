@@ -264,7 +264,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(1).StructRef(instanceRV).(*TestAnonymous)
 		*ref = expect.TestAnonymous
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(1).Pointer(&instanceRV), unsafe.Pointer(&instance.TestAnonymous))
 	}
 
 	{
@@ -272,8 +271,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(2).StructRef(instanceRV).(*string)
 		*ref = expect.TestAnonymous.AnonString
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(1).Pointer(&instanceRV), unsafe.Pointer(&instance.TestAnonymous.AnonString))
-		//assert.Equal(t, str.Field(2).Pointer(&instanceRV), unsafe.Pointer(&instance.TestAnonymous.AnonString))
 	}
 
 	{
@@ -283,7 +280,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(3).StructRef(instanceRV).(**TestAnonymousPtr)
 		*ref = expect.TestAnonymousPtr
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(3).Pointer(&instanceRV), unsafe.Pointer(&instance.TestAnonymousPtr))
 	}
 
 	{
@@ -291,7 +287,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(4).StructRef(instanceRV).(*string)
 		*ref = expect.TestAnonymousPtr.AnonStringPtr
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(4).Pointer(&instanceRV), unsafe.Pointer(&instance.TestAnonymousPtr.AnonStringPtr))
 	}
 
 	{
@@ -299,7 +294,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(5).StructRef(instanceRV).(*bool)
 		*ref = expect.NoTag
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(5).Pointer(&instanceRV), unsafe.Pointer(&instance.NoTag))
 
 	}
 	{
@@ -315,7 +309,6 @@ func TestAssign(t *testing.T) {
 			ref := str.Field(6).StructRef(instanceRV).(*bool)
 			*ref = expect.private
 			assert.NotEqual(t, expect, instance)
-			//assert.Equal(t, str.Field(6).Pointer(&instanceRV), unsafe.Pointer(&instance.private))
 		}()
 
 	}
@@ -326,7 +319,6 @@ func TestAssign(t *testing.T) {
 		ref := str.Field(7).StructRef(instanceRV).(*TestSub)
 		*ref = expect.Sub
 		assert.Equal(t, expect, instance)
-		//assert.Equal(t, str.Field(7).Pointer(&instanceRV), unsafe.Pointer(&instance.Sub))
 
 	}
 
