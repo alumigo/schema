@@ -28,7 +28,6 @@ type Schema interface {
 	// Option option functions to the current Schema.
 	// current implementation only for modifying struct field tag name
 	Option(...Option) error
-	// OptionRecursive apply Option recursively
 	OptionRecursive(...Option) error
 }
 

@@ -4,7 +4,6 @@ import (
 	"reflect"
 
 	"github.com/alumigo/schema/addressable"
-	//"github.com/alumigo/value/schema"
 	"github.com/gookit/goutil/arrutil"
 )
 
@@ -12,8 +11,6 @@ type EmbeddedField struct {
 	parent  *Struct
 	field   Field
 	element Schema
-	//index   int
-	//*FieldComposeField
 	*FieldComposeIndex
 }
 
