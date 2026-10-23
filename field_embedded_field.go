@@ -59,8 +59,8 @@ func (this *EmbeddedField) Names() []string {
 
 func (this *EmbeddedField) SetNames(names []string) {
 
-	f := this.field.Field().Name
-	_ = f
+	//f := this.field.Field().Name
+	//_ = f
 
 	this.field.SetNames(names)
 }
