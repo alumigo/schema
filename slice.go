@@ -54,6 +54,12 @@ func (this *Slice) FieldModify(skips []reflect.Type, fn WithFieldParam) (result 
 	return
 }
 
+func (this *Slice) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *Slice) OptionRecursive(visitors ...Option) (err error) {
 
 	err = this.Option(visitors...)

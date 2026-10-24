@@ -9,6 +9,7 @@ import (
 
 type Interface struct {
 	composeType
+	ComposeTraverseSelf
 }
 
 func NewInterface(reflectType reflect.Type) (*Interface, bool) {
@@ -21,9 +22,12 @@ func NewInterface(reflectType reflect.Type) (*Interface, bool) {
 		return nil, false
 	}
 
-	return &Interface{
+	result := &Interface{
 		composeType: NewComposeType(reflectType),
-	}, true
+	}
+	result.ComposeTraverseSelf.Schema = result
+	return result, true
+
 }
 
 func (this *Interface) Create() any {

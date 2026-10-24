@@ -107,6 +107,12 @@ func (this *EmbeddedField) OptionRecursive(visitor ...Option) error {
 
 }
 
+func (this *EmbeddedField) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *EmbeddedField) Option(visitors ...Option) error {
 
 	return Observers(visitors).Observe(this)

@@ -60,6 +60,12 @@ func (this *FieldDirect) OptionRecursive(visitors ...Option) error {
 	return this.element.OptionRecursive(visitors...)
 }
 
+func (this *FieldDirect) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *FieldDirect) Create() any {
 
 	return this.element.Create()

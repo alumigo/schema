@@ -24,6 +24,7 @@ func NewStruct(reflectType reflect.Type) (*Struct, bool) {
 	}
 
 	result.fields = FieldAuto(result)
+
 	return result, true
 }
 
@@ -83,9 +84,21 @@ func (this *Struct) OptionRecursive(visitors ...Option) (err error) {
 	return
 
 }
+
 func (this *Struct) Option(visitors ...Option) error {
 
 	return Observers(visitors).Observe(this)
+
+}
+
+func (this *Struct) Traverse(fn func(Schema)) {
+
+	fn(this)
+
+	for _, field := range this.fields {
+
+		field.Traverse(fn)
+	}
 
 }
 

@@ -29,6 +29,7 @@ type Schema interface {
 	// current implementation only for modifying struct field tag name
 	Option(...Option) error
 	OptionRecursive(...Option) error
+	Traverse(func(Schema))
 }
 
 type Option = func(node Schema) error

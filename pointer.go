@@ -65,6 +65,13 @@ func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (resul
 	return
 }
 
+func (this *Pointer) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+
+}
+
 func (this *Pointer) OptionRecursive(visitors ...Option) (err error) {
 
 	err = this.Option(visitors...)

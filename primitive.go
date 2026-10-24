@@ -4,11 +4,13 @@ import (
 	"reflect"
 
 	"github.com/alumigo/schema/addressable"
+	"github.com/alumigo/types"
 	"github.com/samber/lo"
 )
 
 type Primitive[T any] struct {
 	composeType
+	ComposeTraverseSelf
 }
 
 func NewPrimitive(reflectType reflect.Type) (Schema, bool) {
@@ -48,6 +50,15 @@ func NewPrimitive(reflectType reflect.Type) (Schema, bool) {
 	default:
 		return nil, false
 	}
+}
+
+func newPrimitive[T types.Primitive](compose ComposeType) Schema {
+
+	result := &Primitive[T]{
+		composeType: compose,
+	}
+	result.ComposeTraverseSelf.Schema = result
+	return result
 }
 
 func (this *Primitive[T]) Create() any {

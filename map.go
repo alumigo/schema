@@ -94,6 +94,13 @@ func (this *Map) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
+func (this *Map) Traverse(yield func(Schema)) {
+
+	yield(this)
+	this.element.Traverse(yield)
+	this.key.Traverse(yield)
+}
+
 func (this *Map) Address(f reflect.Value) (addressable.Addressable, error) {
 
 	return addressable.NewPointerFromReflectValue(f)

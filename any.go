@@ -55,6 +55,12 @@ func (this *Any) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
+func (this *Any) Traverse(fn func(Schema)) {
+
+	fn(this)
+	//this.element.Traverse(fn)
+}
+
 func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
 
 	return this

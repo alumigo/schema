@@ -69,6 +69,12 @@ func (this *Array) OptionRecursive(visitors ...Option) (err error) {
 	return this.element.OptionRecursive(visitors...)
 }
 
+func (this *Array) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *Array) Option(visitors ...Option) (err error) {
 
 	return Observers(visitors).Observe(this)

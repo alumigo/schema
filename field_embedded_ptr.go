@@ -64,6 +64,12 @@ func (this *EmbeddedPtr) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
+func (this *EmbeddedPtr) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *EmbeddedPtr) Element() Schema {
 
 	return this.element

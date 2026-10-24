@@ -58,6 +58,12 @@ func (this *Embedded) OptionRecursive(visitor ...Option) error {
 
 }
 
+func (this *Embedded) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+}
+
 func (this *Embedded) Option(visitors ...Option) error {
 
 	return Observers(visitors).Observe(this)

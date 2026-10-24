@@ -88,6 +88,13 @@ func (this *EmbeddedPtrField) Option(visitors ...Option) error {
 	return Observers(visitors).Observe(this)
 }
 
+func (this *EmbeddedPtrField) Traverse(fn func(Schema)) {
+
+	fn(this)
+	this.element.Traverse(fn)
+
+}
+
 func (this *EmbeddedPtrField) Create() any {
 
 	return this.element.Create()
