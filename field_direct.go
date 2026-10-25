@@ -46,24 +46,27 @@ func (this *FieldDirect) ConcreteNode() Schema {
 	return this
 }
 
-func (this *FieldDirect) Option(visitors ...Option) error {
+//func (this *FieldDirect) Option(visitors ...Option) error {
+//
+//	return this.element.Option(visitors...)
+//}
+//
+//func (this *FieldDirect) OptionRecursive(visitors ...Option) error {
+//
+//	err := this.Option(visitors...)
+//	if err != nil {
+//		return err
+//	}
+//	return this.element.OptionRecursive(visitors...)
+//}
 
-	return this.element.Option(visitors...)
-}
+func (this *FieldDirect) Traverse(fn Traverser) error {
 
-func (this *FieldDirect) OptionRecursive(visitors ...Option) error {
-
-	err := this.Option(visitors...)
+	err := fn(this)
 	if err != nil {
 		return err
 	}
-	return this.element.OptionRecursive(visitors...)
-}
-
-func (this *FieldDirect) Traverse(fn func(Schema)) {
-
-	fn(this)
-	this.element.Traverse(fn)
+	return this.element.Traverse(fn)
 }
 
 func (this *FieldDirect) Create() any {

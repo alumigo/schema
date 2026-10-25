@@ -7,7 +7,7 @@ import (
 func EmbeddedStructFieldTypeExtractor[T addressable.Addressable](
 	factories func(any) ([]T, bool),
 	handler func(Schema, T) error,
-) Option {
+) Traverser {
 
 	return func(n Schema) error {
 

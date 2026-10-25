@@ -49,25 +49,28 @@ func (this *EmbeddedPtr) ConcreteNode() Schema {
 	return this
 }
 
-func (this *EmbeddedPtr) OptionRecursive(visitors ...Option) error {
+//func (this *EmbeddedPtr) OptionRecursive(visitors ...Option) error {
+//
+//	err := this.Option(visitors...)
+//	if err != nil {
+//		return err
+//	}
+//	return this.element.OptionRecursive(visitors...)
+//
+//}
+//
+//func (this *EmbeddedPtr) Option(visitors ...Option) error {
+//
+//	return Observers(visitors).Observe(this)
+//}
 
-	err := this.Option(visitors...)
+func (this *EmbeddedPtr) Traverse(fn Traverser) error {
+
+	err := fn(this)
 	if err != nil {
 		return err
 	}
-	return this.element.OptionRecursive(visitors...)
-
-}
-
-func (this *EmbeddedPtr) Option(visitors ...Option) error {
-
-	return Observers(visitors).Observe(this)
-}
-
-func (this *EmbeddedPtr) Traverse(fn func(Schema)) {
-
-	fn(this)
-	this.element.Traverse(fn)
+	return this.element.Traverse(fn)
 }
 
 func (this *EmbeddedPtr) Element() Schema {

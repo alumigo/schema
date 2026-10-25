@@ -7,7 +7,7 @@ import (
 func EmbeddedTypeExtractor[T addressable.Addressable](
 	addrFactories func(any) ([]T, bool),
 	handler func(Schema, T) error,
-) Option {
+) Traverser {
 
 	return func(n Schema) error {
 
@@ -28,7 +28,7 @@ func EmbeddedTypeExtractor[T addressable.Addressable](
 		for _, v := range options {
 
 			if v.Identifier() == FieldA.Identifier() {
-				err := handler(n, v)
+				err = handler(n, v)
 				if err != nil {
 					return err
 				}

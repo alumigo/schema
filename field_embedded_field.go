@@ -97,26 +97,29 @@ func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) 
 	return &self
 }
 
-func (this *EmbeddedField) OptionRecursive(visitor ...Option) error {
+//func (this *EmbeddedField) OptionRecursive(visitor ...Option) error {
+//
+//	err := this.Option(visitor...)
+//	if err != nil {
+//		return err
+//	}
+//	return this.element.OptionRecursive(visitor...)
+//
+//}
 
-	err := this.Option(visitor...)
+func (this *EmbeddedField) Traverse(fn Traverser) error {
+
+	err := fn(this)
 	if err != nil {
 		return err
 	}
-	return this.element.OptionRecursive(visitor...)
-
+	return this.element.Traverse(fn)
 }
 
-func (this *EmbeddedField) Traverse(fn func(Schema)) {
-
-	fn(this)
-	this.element.Traverse(fn)
-}
-
-func (this *EmbeddedField) Option(visitors ...Option) error {
-
-	return Observers(visitors).Observe(this)
-}
+//func (this *EmbeddedField) Option(visitors ...Option) error {
+//
+//	return Observers(visitors).Observe(this)
+//}
 
 func (this *EmbeddedField) StructRef(c reflect.Value) any {
 

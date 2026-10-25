@@ -18,6 +18,7 @@ var AnyTypeCompose = composeType{
 
 type Any struct {
 	composeType
+	ComposeTraverseSelf
 }
 
 func NewAny(reflectType reflect.Type) (*Any, bool) {
@@ -26,9 +27,12 @@ func NewAny(reflectType reflect.Type) (*Any, bool) {
 		return nil, false
 	}
 
-	return &Any{
+	result := &Any{
 		composeType: NewComposeType(reflectType),
-	}, true
+	}
+	result.ComposeTraverseSelf.Schema = result
+
+	return result, true
 }
 
 func (this *Any) ConcreteNode() Schema {
@@ -45,21 +49,20 @@ func (this *Any) New() reflect.Value {
 	return reflect.Value{}
 }
 
-func (this *Any) OptionRecursive(visitors ...Option) error {
+//func (this *Any) OptionRecursive(visitors ...Option) error {
+//
+//	return this.Option(visitors...)
+//}
+//
+//func (this *Any) Option(visitors ...Option) error {
+//
+//	return Observers(visitors).Observe(this)
+//}
 
-	return this.Option(visitors...)
-}
-
-func (this *Any) Option(visitors ...Option) error {
-
-	return Observers(visitors).Observe(this)
-}
-
-func (this *Any) Traverse(fn func(Schema)) {
-
-	fn(this)
-	//this.element.Traverse(fn)
-}
+//func (this *Any) Traverse(fn Option) error {
+//
+//	return fn(this)
+//}
 
 func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
 

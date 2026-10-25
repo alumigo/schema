@@ -1,6 +1,6 @@
 package schema
 
-type Observers []Option
+type Observers []Traverser
 
 func (this Observers) Observe(node Schema) error {
 

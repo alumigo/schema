@@ -45,7 +45,7 @@ func TestAddressableField(t *testing.T) {
 
 	result := map[string]any{}
 
-	err := n.OptionRecursive(EmbeddedStructFieldTypeExtractor(NodeAddressableTestValidatorStruct, func(n Schema, a addressable.Value) error {
+	err := n.Traverse(EmbeddedStructFieldTypeExtractor(NodeAddressableTestValidatorStruct, func(n Schema, a addressable.Value) error {
 
 		field, ok := n.(Field)
 		if !ok {
@@ -76,7 +76,7 @@ func TestAddressableType(t *testing.T) {
 
 	var result any
 
-	err := n.OptionRecursive(EmbeddedTypeExtractor(NodeAddressableTestValidatorStruct, func(n Schema, a addressable.Value) error {
+	err := n.Traverse(EmbeddedTypeExtractor(NodeAddressableTestValidatorStruct, func(n Schema, a addressable.Value) error {
 
 		result = a.Value()
 		return nil

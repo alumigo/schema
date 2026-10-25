@@ -25,14 +25,14 @@ type Schema interface {
 	FieldModify([]reflect.Type, WithFieldParam) Schema
 	ConcreteNode() Schema
 
-	// Option option functions to the current Schema.
+	// Traverser option functions to the current Schema.
 	// current implementation only for modifying struct field tag name
-	Option(...Option) error
-	OptionRecursive(...Option) error
-	Traverse(func(Schema))
+	//Option(...Option) error
+	//OptionRecursive(...Option) error
+	Traverse(Traverser) error
 }
 
-type Option = func(node Schema) error
+type Traverser = func(Schema) error
 
 type AddressableOption interface {
 	Identifier() string

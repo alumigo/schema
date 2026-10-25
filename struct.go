@@ -66,39 +66,47 @@ func (this *Struct) New() reflect.Value {
 	return reflect.New(this.composeType.Type())
 }
 
-func (this *Struct) OptionRecursive(visitors ...Option) (err error) {
+//func (this *Struct) OptionRecursive(visitors ...Option) (err error) {
+//
+//	err = this.Option(visitors...)
+//	if err != nil {
+//		return
+//	}
+//
+//	for _, field := range this.fields {
+//
+//		err = field.OptionRecursive(visitors...)
+//		if err != nil {
+//			return
+//		}
+//	}
+//
+//	return
+//
+//}
 
-	err = this.Option(visitors...)
-	if err != nil {
-		return
-	}
-
-	for _, field := range this.fields {
-
-		err = field.OptionRecursive(visitors...)
-		if err != nil {
-			return
-		}
-	}
-
-	return
-
-}
-
-func (this *Struct) Option(visitors ...Option) error {
+func (this *Struct) Option(visitors ...Traverser) error {
 
 	return Observers(visitors).Observe(this)
 
 }
 
-func (this *Struct) Traverse(fn func(Schema)) {
+func (this *Struct) Traverse(fn Traverser) error {
 
-	fn(this)
+	err := fn(this)
+	if err != nil {
+		return err
+	}
 
 	for _, field := range this.fields {
 
-		field.Traverse(fn)
+		err = field.Traverse(fn)
+		if err != nil {
+			return err
+		}
 	}
+
+	return nil
 
 }
 

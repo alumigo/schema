@@ -59,27 +59,31 @@ func (this *Array) ConcreteNode() Schema {
 	return this
 }
 
-func (this *Array) OptionRecursive(visitors ...Option) (err error) {
+//func (this *Array) OptionRecursive(visitors ...Option) (err error) {
+//
+//	err = this.Option(visitors...)
+//	if err != nil {
+//		return
+//	}
+//
+//	return this.element.OptionRecursive(visitors...)
+//}
 
-	err = this.Option(visitors...)
+func (this *Array) Traverse(fn Traverser) error {
+
+	err := fn(this)
 	if err != nil {
-		return
+		return err
 	}
 
-	return this.element.OptionRecursive(visitors...)
+	return this.element.Traverse(fn)
 }
 
-func (this *Array) Traverse(fn func(Schema)) {
-
-	fn(this)
-	this.element.Traverse(fn)
-}
-
-func (this *Array) Option(visitors ...Option) (err error) {
-
-	return Observers(visitors).Observe(this)
-
-}
+//func (this *Array) Option(visitors ...Option) (err error) {
+//
+//	return Observers(visitors).Observe(this)
+//
+//}
 
 func (this *Array) Address(f reflect.Value) (addressable.Addressable, error) {
 
