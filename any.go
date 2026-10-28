@@ -49,21 +49,6 @@ func (this *Any) New() reflect.Value {
 	return reflect.Value{}
 }
 
-//func (this *Any) OptionRecursive(visitors ...Option) error {
-//
-//	return this.Option(visitors...)
-//}
-//
-//func (this *Any) Option(visitors ...Option) error {
-//
-//	return Observers(visitors).Observe(this)
-//}
-
-//func (this *Any) Traverse(fn Option) error {
-//
-//	return fn(this)
-//}
-
 func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
 
 	return this

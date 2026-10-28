@@ -73,23 +73,8 @@ func (this *Pointer) Traverse(fn Traverser) error {
 	}
 
 	return this.element.Traverse(fn)
-	//if err != nil {
-	//	return err
-	//}
-	//
-	//return nil
-}
 
-//func (this *Pointer) OptionRecursive(visitors ...Option) (err error) {
-//
-//	err = this.Option(visitors...)
-//	if err != nil {
-//		return
-//	}
-//
-//	return this.element.OptionRecursive(visitors...)
-//
-//}
+}
 
 func (this *Pointer) Option(visitors ...Traverser) error {
 

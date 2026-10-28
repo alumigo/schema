@@ -65,17 +65,6 @@ func (this *Slice) Traverse(fn Traverser) error {
 
 }
 
-//func (this *Slice) OptionRecursive(visitors ...Option) (err error) {
-//
-//	err = this.Option(visitors...)
-//	if err != nil {
-//		return
-//	}
-//
-//	return this.element.OptionRecursive(visitors...)
-//
-//}
-
 func (this *Slice) Option(visitors ...Traverser) error {
 
 	return Observers(visitors).Observe(this)

@@ -52,16 +52,6 @@ func (this *Primitive) ConcreteNode() Schema {
 	return this
 }
 
-//func (this *Primitive[T]) OptionRecursive(visitors ...Option) error {
-//
-//	return this.Option(visitors...)
-//
-//}
-//func (this *Primitive[T]) Option(visitors ...Option) error {
-//
-//	return Observers(visitors).Observe(this)
-//}
-
 func (this *Primitive) New() reflect.Value {
 
 	return reflect.New(this.reflectType)

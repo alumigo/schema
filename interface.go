@@ -47,18 +47,6 @@ func (this *Interface) FieldModify(skips []reflect.Type, fn WithFieldParam) Sche
 
 }
 
-//func (this *Interface) OptionRecursive(visitors ...Option) error {
-//
-//	return this.Option(visitors...)
-//
-//}
-//
-//func (this *Interface) Option(visitors ...Option) (err error) {
-//
-//	return Observers(visitors).Observe(this)
-//
-//}
-
 func (this *Interface) ConcreteNode() Schema {
 
 	return this

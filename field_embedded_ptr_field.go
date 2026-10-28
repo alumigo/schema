@@ -73,21 +73,6 @@ func (this *EmbeddedPtrField) ConcreteNode() Schema {
 	return this
 }
 
-//func (this *EmbeddedPtrField) OptionRecursive(visitors ...Option) error {
-//
-//	err := this.Option(visitors...)
-//	if err != nil {
-//		return err
-//	}
-//	return this.element.OptionRecursive(visitors...)
-//
-//}
-//
-//func (this *EmbeddedPtrField) Option(visitors ...Option) error {
-//
-//	return Observers(visitors).Observe(this)
-//}
-
 func (this *EmbeddedPtrField) Traverse(fn Traverser) error {
 
 	err := fn(this)

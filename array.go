@@ -59,16 +59,6 @@ func (this *Array) ConcreteNode() Schema {
 	return this
 }
 
-//func (this *Array) OptionRecursive(visitors ...Option) (err error) {
-//
-//	err = this.Option(visitors...)
-//	if err != nil {
-//		return
-//	}
-//
-//	return this.element.OptionRecursive(visitors...)
-//}
-
 func (this *Array) Traverse(fn Traverser) error {
 
 	err := fn(this)
@@ -78,12 +68,6 @@ func (this *Array) Traverse(fn Traverser) error {
 
 	return this.element.Traverse(fn)
 }
-
-//func (this *Array) Option(visitors ...Option) (err error) {
-//
-//	return Observers(visitors).Observe(this)
-//
-//}
 
 func (this *Array) Address(f reflect.Value) (addressable.Addressable, error) {
 

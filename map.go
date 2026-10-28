@@ -75,20 +75,6 @@ func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Sc
 	return
 }
 
-//func (this *Map) OptionRecursive(visitor ...Option) (err error) {
-//
-//	err = this.Option(visitor...)
-//	if err != nil {
-//		return err
-//	}
-//	err = this.element.OptionRecursive(visitor...)
-//	if err != nil {
-//		return err
-//	}
-//	return this.key.OptionRecursive(visitor...)
-//
-//}
-
 func (this *Map) Option(visitors ...Traverser) error {
 
 	return Observers(visitors).Observe(this)

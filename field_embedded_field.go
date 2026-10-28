@@ -59,9 +59,6 @@ func (this *EmbeddedField) Names() []string {
 
 func (this *EmbeddedField) SetNames(names []string) {
 
-	//f := this.field.Field().Name
-	//_ = f
-
 	this.field.SetNames(names)
 }
 
@@ -97,14 +94,6 @@ func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) 
 	return &self
 }
 
-//func (this *EmbeddedField) OptionRecursive(visitor ...Option) error {
-//
-//	err := this.Option(visitor...)
-//	if err != nil {
-//		return err
-//	}
-//	return this.element.OptionRecursive(visitor...)
-//
 //}
 
 func (this *EmbeddedField) Traverse(fn Traverser) error {
@@ -115,11 +104,6 @@ func (this *EmbeddedField) Traverse(fn Traverser) error {
 	}
 	return this.element.Traverse(fn)
 }
-
-//func (this *EmbeddedField) Option(visitors ...Option) error {
-//
-//	return Observers(visitors).Observe(this)
-//}
 
 func (this *EmbeddedField) StructRef(c reflect.Value) any {
 
