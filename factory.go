@@ -11,13 +11,15 @@ func ToFactory[N Schema](f func(reflect.Type) (N, bool)) Factory {
 	}
 }
 
-func Factories() []Factory {
+var Factories []Factory
 
-	return []Factory{
+func init() {
+
+	Factories = []Factory{
 		ToFactory(NewStruct),
+		ToFactory(NewPrimitive),
 		ToFactory(NewSlice),
 		ToFactory(NewArray),
-		ToFactory(NewPrimitive),
 		ToFactory(NewMap),
 		ToFactory(NewPointer),
 		ToFactory(NewInterface),
