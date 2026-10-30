@@ -24,7 +24,6 @@ replace (
 )
 
 require (
-	github.com/alumigo/types v0.0.0-00010101000000-000000000000
 	github.com/fatih/structtag v1.2.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
