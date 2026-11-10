@@ -12,10 +12,6 @@ var AnyType = func() reflect.Type {
 	return reflect.TypeOf(&v).Elem()
 }()
 
-var AnyTypeCompose = composeType{
-	reflectType: AnyType,
-}
-
 type Any struct {
 	composeType
 	ComposeTraverseSelf
@@ -44,9 +40,11 @@ func (this *Any) Create() any {
 
 	return nil
 }
+
 func (this *Any) New() reflect.Value {
 
-	return reflect.Value{}
+	var v any
+	return reflect.ValueOf(&v)
 }
 
 func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
