@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-func TestInterface(t *testing.T) {
+func TestInterfaceInstanceCreation(t *testing.T) {
 
 	var data json.Unmarshaler
 	node, ok := NewAuto(reflects.TypeOf(&data).Elem())

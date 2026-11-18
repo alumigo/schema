@@ -18,6 +18,8 @@ type SchemaContainer interface {
 type Schema interface {
 	Address(reflect.Value) (addressable.Addressable, error)
 
+	//SetFactory(func() any)
+
 	Type() reflect.Type
 
 	// Create

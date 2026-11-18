@@ -44,15 +44,27 @@ func (this *Pointer) ConcreteNode() Schema {
 	return this.element
 }
 
+//func (this *Pointer) Create() any {
+//
+//	return reflect.New(this.composeType.Type().Elem()).Interface()
+//}
+//
+//func (this *Pointer) New() reflect.Value {
+//
+//	element := reflect.New(this.composeType.Type()).Elem()
+//	element.Set(this.element.New())
+//	return element
+//}
+
 func (this *Pointer) Create() any {
 
-	return reflect.New(this.composeType.Type().Elem()).Interface()
+	return this.element.New().Interface()
 }
 
 func (this *Pointer) New() reflect.Value {
 
-	element := reflect.New(this.composeType.Type()).Elem()
-	element.Set(this.element.New())
+	element := reflect.New(this.composeType.Type())
+	element.Elem().Set(this.element.New())
 	return element
 }
 
