@@ -58,7 +58,7 @@ func (this *Struct) Field(index int) Field {
 
 func (this *Struct) Create() any {
 
-	return reflect.New(this.composeType.Type()).Elem().Interface()
+	return this.New().Elem().Interface()
 }
 
 func (this *Struct) New() reflect.Value {
