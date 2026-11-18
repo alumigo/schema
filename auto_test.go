@@ -29,7 +29,6 @@ func TestAuto(t *testing.T) {
 			name:     "basic",
 			argument: reflect.TypeOf(TestStringSuperA),
 			expectOk: true,
-			//expectSchema: NewPrimitive(reflect.TypeOf(TestStringSuperA)),
 		},
 		{
 			name:     "struct",
