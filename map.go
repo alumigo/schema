@@ -8,8 +8,10 @@ import (
 
 type Map struct {
 	composeType
-	element Schema
-	key     Schema
+
+	element    Schema
+	key        Schema
+	newFactory func() any
 }
 
 func NewMap(reflectType reflect.Type) (*Map, bool) {
@@ -51,17 +53,39 @@ func (this *Map) Key() Schema {
 	return this.key
 }
 
+func (this *Map) SetNewFactory(factory func() any) bool {
+
+	rv := reflect.ValueOf(factory())
+
+	if rv.Elem().Type() == this.Type() {
+
+		if rv.IsNil() {
+			return false
+		}
+
+		this.newFactory = factory
+		return true
+	}
+
+	return false
+}
+
 func (this *Map) Create() any {
 
-	return reflect.MakeMap(this.composeType.Type()).Interface()
+	return this.New().Elem().Interface()
 }
 
 func (this *Map) New() reflect.Value {
+
+	if this.newFactory != nil {
+		return reflect.ValueOf(this.newFactory())
+	}
 
 	Type := this.composeType.Type()
 
 	rv := reflect.New(Type)
 	rv.Elem().Set(reflect.MakeMap(Type))
+
 	return rv
 }
 

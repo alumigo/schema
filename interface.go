@@ -10,6 +10,8 @@ import (
 type Interface struct {
 	composeType
 	ComposeTraverseSelf
+
+	newFactory func() any
 }
 
 func NewInterface(reflectType reflect.Type) (*Interface, bool) {
@@ -30,13 +32,34 @@ func NewInterface(reflectType reflect.Type) (*Interface, bool) {
 
 }
 
+func (this *Interface) SetNewFactory(factory func() any) bool {
+
+	rv := reflect.ValueOf(factory())
+
+	if rv.Elem().Type().Implements(this.Type()) {
+
+		this.newFactory = factory
+		return true
+	}
+
+	return false
+}
+
 func (this *Interface) Create() any {
 
-	return nil
+	return this.New().Elem().Interface()
 
 }
 
 func (this *Interface) New() reflect.Value {
+
+	if this.newFactory != nil {
+
+		rv := reflect.New(this.composeType.Type())
+		rv.Elem().Set(reflect.ValueOf(this.newFactory()).Elem())
+
+		return rv
+	}
 
 	return reflect.New(this.composeType.Type())
 }

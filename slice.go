@@ -8,6 +8,8 @@ import (
 
 type Slice struct {
 	composeType
+	composeFactory
+
 	element Schema
 }
 
@@ -25,10 +27,14 @@ func NewSlice(
 		return nil, false
 	}
 
-	return &Slice{
+	result := &Slice{
 		composeType: NewComposeType(reflectType),
 		element:     item,
-	}, true
+	}
+
+	result.composeFactory.Schema = result
+	return result, true
+
 }
 
 func (this *Slice) Element() Schema {
@@ -38,12 +44,17 @@ func (this *Slice) Element() Schema {
 
 func (this *Slice) Create() any {
 
-	return reflect.MakeSlice(this.composeType.Type(), 0, 0).Interface()
+	return this.New().Elem().Interface()
 }
 
 func (this *Slice) New() reflect.Value {
 
-	rv := reflect.New(this.composeType.Type())
+	rv, ok := this.composeFactory.New()
+	if ok {
+		return rv
+	}
+
+	rv = reflect.New(this.composeType.Type())
 	rv.Elem().Set(reflect.MakeSlice(this.composeType.Type(), 0, 0))
 	return rv
 }

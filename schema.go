@@ -18,7 +18,11 @@ type SchemaContainer interface {
 type Schema interface {
 	Address(reflect.Value) (addressable.Addressable, error)
 
-	//SetFactory(func() any)
+	// SetNewFactory
+	// set function to create new instance of value
+	// must pointer to schema value type
+	// this affect Create and New result
+	SetNewFactory(func() any) bool
 
 	Type() reflect.Type
 

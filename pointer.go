@@ -8,6 +8,8 @@ import (
 
 type Pointer struct {
 	composeType
+	composeFactory
+
 	element Schema
 }
 
@@ -23,10 +25,14 @@ func NewPointer(reflectType reflect.Type) (*Pointer, bool) {
 		return nil, false
 	}
 
-	return &Pointer{
+	result := &Pointer{
 		composeType: NewComposeType(reflectType),
 		element:     element,
-	}, true
+	}
+	result.composeFactory.Schema = result
+
+	return result, true
+
 }
 
 func (this *Pointer) Unwrap() any {
@@ -58,14 +64,19 @@ func (this *Pointer) ConcreteNode() Schema {
 
 func (this *Pointer) Create() any {
 
-	return this.element.New().Interface()
+	return this.New().Elem().Interface()
 }
 
 func (this *Pointer) New() reflect.Value {
 
-	element := reflect.New(this.composeType.Type())
-	element.Elem().Set(this.element.New())
-	return element
+	rv, ok := this.composeFactory.New()
+	if ok {
+		return rv
+	}
+
+	rv = reflect.New(this.composeType.Type())
+	rv.Elem().Set(this.element.New())
+	return rv
 }
 
 func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {

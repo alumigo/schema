@@ -62,6 +62,11 @@ func (this *Embedded) Element() Schema {
 	return this.element
 }
 
+func (this *Embedded) SetNewFactory(fn func() any) bool {
+
+	return this.element.SetNewFactory(fn)
+}
+
 func (this *Embedded) Create() any {
 
 	return this.element.Create()

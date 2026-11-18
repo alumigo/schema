@@ -9,6 +9,8 @@ import (
 
 type Struct struct {
 	composeType
+	composeFactory
+
 	fields []Field
 }
 
@@ -22,6 +24,7 @@ func NewStruct(reflectType reflect.Type) (*Struct, bool) {
 	result := &Struct{
 		composeType: NewComposeType(reflectType),
 	}
+	result.composeFactory.Schema = result
 
 	result.fields = FieldAuto(result)
 
@@ -61,7 +64,25 @@ func (this *Struct) Create() any {
 	return this.New().Elem().Interface()
 }
 
+//func (this *Struct) SetNewFactory(factory func() any) bool {
+//
+//	result := factory()
+//
+//	if reflect.TypeOf(result) == this.New().Type() {
+//
+//		this.newFactory = factory
+//		return true
+//	}
+//
+//	return false
+//}
+
 func (this *Struct) New() reflect.Value {
+
+	result, ok := this.composeFactory.New()
+	if ok {
+		return result
+	}
 
 	return reflect.New(this.composeType.Type())
 }

@@ -55,6 +55,11 @@ func (this *FieldDirect) Traverse(fn Traverser) error {
 	return this.element.Traverse(fn)
 }
 
+func (this *FieldDirect) SetNewFactory(fn func() any) bool {
+
+	return this.element.SetNewFactory(fn)
+}
+
 func (this *FieldDirect) Create() any {
 
 	return this.element.Create()
