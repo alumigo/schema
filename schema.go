@@ -19,13 +19,19 @@ type Schema interface {
 	Address(reflect.Value) (addressable.Addressable, error)
 
 	Type() reflect.Type
+
+	// Create
+	// create a concrete of value
 	Create() any
+
+	// New
+	// create reflection of pointer to value
 	New() reflect.Value
 
 	FieldModify([]reflect.Type, WithFieldParam) Schema
 	ConcreteNode() Schema
 
-	// Traverser option functions to the current Schema.
+	// Traverse option functions to the current Schema.
 	// current implementation only for modifying struct field tag name
 	Traverse(Traverser) error
 }
@@ -34,7 +40,7 @@ type Traverser = func(Schema) error
 
 type AddressableOption interface {
 	Identifier() string
-	Apply(node Schema) error
+	Apply(Schema) error
 }
 type WithFieldParam = func(reflect.StructField) reflect.StructField
 

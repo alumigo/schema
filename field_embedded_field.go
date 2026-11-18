@@ -94,8 +94,6 @@ func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) 
 	return &self
 }
 
-//}
-
 func (this *EmbeddedField) Traverse(fn Traverser) error {
 
 	err := fn(this)

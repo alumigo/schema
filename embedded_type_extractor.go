@@ -20,14 +20,14 @@ func EmbeddedTypeExtractor[T addressable.Addressable](
 			}
 		}
 
-		FieldA, err := n.Address(value.Elem())
+		field, err := n.Address(value.Elem())
 		if err != nil {
 			return err
 		}
 
 		for _, v := range options {
 
-			if v.Identifier() == FieldA.Identifier() {
+			if v.Identifier() == field.Identifier() {
 				err = handler(n, v)
 				if err != nil {
 					return err
