@@ -101,7 +101,7 @@ func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Sc
 
 func (this *Map) Option(visitors ...Traverser) error {
 
-	return Observers(visitors).Observe(this)
+	return Traversers(visitors).Traverse(this)
 }
 
 func (this *Map) Traverse(fn Traverser) error {

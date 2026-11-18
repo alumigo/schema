@@ -78,7 +78,7 @@ func (this *Slice) Traverse(fn Traverser) error {
 
 func (this *Slice) Option(visitors ...Traverser) error {
 
-	return Observers(visitors).Observe(this)
+	return Traversers(visitors).Traverse(this)
 
 }
 

@@ -89,7 +89,7 @@ func (this *Struct) New() reflect.Value {
 
 func (this *Struct) Option(visitors ...Traverser) error {
 
-	return Observers(visitors).Observe(this)
+	return Traversers(visitors).Traverse(this)
 
 }
 

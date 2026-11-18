@@ -1,8 +1,8 @@
 package schema
 
-type Observers []Traverser
+type Traversers []Traverser
 
-func (this Observers) Observe(node Schema) error {
+func (this Traversers) Traverse(node Schema) error {
 
 	for _, o := range this {
 

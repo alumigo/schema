@@ -101,7 +101,7 @@ func (this *Pointer) Traverse(fn Traverser) error {
 
 func (this *Pointer) Option(visitors ...Traverser) error {
 
-	return Observers(visitors).Observe(this)
+	return Traversers(visitors).Traverse(this)
 }
 
 func (this *Pointer) Address(f reflect.Value) (addressable.Addressable, error) {
