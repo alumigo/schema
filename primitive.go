@@ -9,7 +9,6 @@ import (
 
 type Primitive struct {
 	composeType
-	composeFactory
 
 	ComposeTraverseSelf
 }
@@ -37,7 +36,6 @@ func NewPrimitive(reflectType reflect.Type) (Schema, bool) {
 			composeType: compose,
 		}
 		result.ComposeTraverseSelf.Schema = result
-		result.composeFactory.Schema = result
 
 		return result, true
 
@@ -57,11 +55,6 @@ func (this *Primitive) Create() any {
 }
 
 func (this *Primitive) New() reflect.Value {
-
-	rv, ok := this.composeFactory.New()
-	if ok {
-		return rv
-	}
 
 	return reflect.New(this.reflectType)
 }

@@ -8,7 +8,6 @@ import (
 
 type Pointer struct {
 	composeType
-	composeFactory
 
 	element Schema
 }
@@ -29,7 +28,6 @@ func NewPointer(reflectType reflect.Type) (*Pointer, bool) {
 		composeType: NewComposeType(reflectType),
 		element:     element,
 	}
-	result.composeFactory.Schema = result
 
 	return result, true
 
@@ -69,12 +67,7 @@ func (this *Pointer) Create() any {
 
 func (this *Pointer) New() reflect.Value {
 
-	rv, ok := this.composeFactory.New()
-	if ok {
-		return rv
-	}
-
-	rv = reflect.New(this.composeType.Type())
+	rv := reflect.New(this.composeType.Type())
 	rv.Elem().Set(this.element.New())
 	return rv
 }

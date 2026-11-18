@@ -8,7 +8,6 @@ import (
 
 type Array struct {
 	composeType
-	composeFactory
 
 	element Schema
 	size    int
@@ -31,8 +30,6 @@ func NewArray(reflectType reflect.Type) (*Array, bool) {
 		size:        reflectType.Len(),
 	}
 
-	result.composeFactory.Schema = result
-
 	return result, true
 
 }
@@ -48,11 +45,6 @@ func (this *Array) Create() any {
 }
 
 func (this *Array) New() reflect.Value {
-
-	rv, ok := this.composeFactory.New()
-	if ok {
-		return rv
-	}
 
 	return reflect.New(this.composeType.Type())
 }

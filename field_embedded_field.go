@@ -67,11 +67,6 @@ func (this *EmbeddedField) ConcreteNode() Schema {
 	return this
 }
 
-func (this *EmbeddedField) SetNewFactory(fn func() any) bool {
-
-	return this.element.SetNewFactory(fn)
-}
-
 func (this *EmbeddedField) Create() any {
 
 	return this.element.Create()

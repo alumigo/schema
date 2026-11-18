@@ -83,11 +83,6 @@ func (this *EmbeddedPtrField) Traverse(fn Traverser) error {
 
 }
 
-func (this *EmbeddedPtrField) SetNewFactory(fn func() any) bool {
-
-	return this.element.SetNewFactory(fn)
-}
-
 func (this *EmbeddedPtrField) Create() any {
 
 	return this.element.Create()

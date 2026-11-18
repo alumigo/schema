@@ -25,22 +25,5 @@ func TestInterfaceInstanceCreation(t *testing.T) {
 		ok = instance.Implement(reflect.TypeOf(&time.Time{}))
 		assert.True(t, ok)
 	}
-	{
-		var data json.Unmarshaler
-		instance, ok := NewInterface(reflects.TypeOf(&data).Elem())
-		assert.True(t, ok)
-
-		ok = instance.SetNewFactory(func() any { return new(new(time.Time{})) })
-		assert.True(t, ok)
-
-		_, ok = instance.New().Interface().(*json.Unmarshaler)
-		assert.True(t, ok)
-
-		_, ok = instance.Create().(json.Unmarshaler)
-		assert.True(t, ok)
-
-		ok = instance.Implement(reflect.TypeOf(&time.Time{}))
-		assert.True(t, ok)
-	}
 
 }
