@@ -62,19 +62,6 @@ func (this *Struct) Create() any {
 	return this.New().Elem().Interface()
 }
 
-//func (this *Struct) SetNewFactory(factory func() any) bool {
-//
-//	result := factory()
-//
-//	if reflect.TypeOf(result) == this.New().Type() {
-//
-//		this.newFactory = factory
-//		return true
-//	}
-//
-//	return false
-//}
-
 func (this *Struct) New() reflect.Value {
 
 	return reflect.New(this.composeType.Type())
