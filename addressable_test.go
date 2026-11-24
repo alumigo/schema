@@ -14,25 +14,30 @@ type TestValidatorStruct struct {
 	Map       map[int]string `json:"map"`
 }
 
-func (this *TestValidatorStruct) EmbeddedOption() []addressable.Value {
+func (this *TestValidatorStruct) EmbeddedOption() ([]addressable.Value, error) {
 
 	return []addressable.Value{
 
 		addressable.NewValue(this, "Struct value"),
 
 		addressable.NewValue(&this.Primitive, "Primitive value"),
-	}
+	}, nil
 }
 
-func NodeAddressableTestValidatorStruct(data any) ([]addressable.Value, bool) {
+func NodeAddressableTestValidatorStruct(data any) ([]addressable.Value, bool, error) {
 
 	target, ok := data.(*TestValidatorStruct)
 
 	if !ok {
-		return nil, false
+		return nil, false, nil
 	}
 
-	return target.EmbeddedOption(), true
+	result, err := target.EmbeddedOption()
+	if err != nil {
+		return nil, false, err
+	}
+
+	return result, true, nil
 }
 
 func TestAddressableField(t *testing.T) {

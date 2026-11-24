@@ -5,22 +5,26 @@ import (
 )
 
 func EmbeddedTypeExtractor[T addressable.Addressable](
-	addrFactories func(any) ([]T, bool),
+	addrFactories func(any) ([]T, bool, error),
 	handler func(Schema, T) error,
 ) Traverser {
 
 	return func(n Schema) error {
 
 		value := n.New()
-		options, ok := addrFactories(value.Interface())
+		options, ok, err := addrFactories(value.Interface())
+		if err != nil {
+			return err
+		}
 		if !ok {
-			options, ok = addrFactories(value.Elem().Interface())
-			if !ok {
-				return nil
+			options, ok, err = addrFactories(value.Elem().Interface())
+			if !ok || err != nil {
+				return err
 			}
 		}
 
-		field, err := n.Address(value.Elem())
+		var field addressable.Addressable
+		field, err = n.Address(value.Elem())
 		if err != nil {
 			return err
 		}

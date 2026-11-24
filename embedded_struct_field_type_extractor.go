@@ -5,11 +5,11 @@ import (
 )
 
 func EmbeddedStructFieldTypeExtractor[T addressable.Addressable](
-	factories func(any) ([]T, bool),
+	factories func(any) ([]T, bool, error),
 	handler func(Schema, T) error,
 ) Traverser {
 
-	return func(n Schema) error {
+	return func(n Schema) (err error) {
 
 		StrNode, ok := n.(StructSchema)
 		if !ok {
@@ -18,11 +18,13 @@ func EmbeddedStructFieldTypeExtractor[T addressable.Addressable](
 
 		var options []T
 		value := n.New()
-		options, ok = factories(value.Interface())
+		options, ok, err = factories(value.Interface())
+		if err != nil {
+		}
 		if !ok {
-			options, ok = factories(value.Elem().Interface())
-			if !ok {
-				return nil
+			options, ok, err = factories(value.Elem().Interface())
+			if !ok || err != nil {
+				return err
 			}
 		}
 
