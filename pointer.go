@@ -60,13 +60,18 @@ func (this *Pointer) New() reflect.Value {
 	return rv
 }
 
-func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
+func (this *Pointer) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	result, _ = NewPointer(reflect.PointerTo(
-		this.element.FieldModify(skips, fn).Type(),
+	element, err := this.element.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
+
+	result, _ := NewPointer(reflect.PointerTo(
+		element.Type(),
 	))
 
-	return
+	return result, nil
 }
 
 func (this *Pointer) Traverse(fn Traverser) error {

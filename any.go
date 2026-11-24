@@ -47,9 +47,9 @@ func (this *Any) New() reflect.Value {
 	return reflect.ValueOf(&v)
 }
 
-func (this *Any) FieldModify([]reflect.Type, WithFieldParam) Schema {
+func (this *Any) FieldModify([]reflect.Type, WithFieldParam) (Schema, error) {
 
-	return this
+	return this, nil
 
 }
 

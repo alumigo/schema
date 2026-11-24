@@ -65,14 +65,14 @@ func TestNode(t *testing.T) {
 	original := NodeTestStruct{}
 	err := json.Unmarshal([]byte(source), &original)
 	if err != nil {
-		t.Error(err)
+		assert.NoError(t, err)
 	}
 
-	newTagType := data.FieldModify(nil, func(field reflect.StructField) reflect.StructField {
+	newTagType, err := data.FieldModify(nil, func(field reflect.StructField) (reflect.StructField, error) {
 
 		tags, err := structtag.Parse(string(field.Tag))
 		if err != nil {
-			panic(err)
+			return field, err
 		}
 
 		for _, tag := range tags.Tags() {
@@ -82,8 +82,11 @@ func TestNode(t *testing.T) {
 		}
 
 		field.Tag = reflect.StructTag(tags.String())
-		return field
+		return field, nil
 	})
+	if err != nil {
+		assert.NoError(t, err)
+	}
 
 	placeholder := &NodeTestStruct{}
 

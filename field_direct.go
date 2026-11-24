@@ -92,16 +92,23 @@ func (this *FieldDirect) StructRef(target reflect.Value) any {
 
 }
 
-func (this *FieldDirect) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
+func (this *FieldDirect) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	node := this.element.FieldModify(skips, fn)
+	node, err := this.element.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
 
 	field := this.field
 	field.Type = node.Type()
-	field = fn(field)
+	field, err = fn(field)
+	if err != nil {
+		return nil, err
+	}
 
 	self := *this
 	self.element = node
 	self.field = field
-	return &self
+
+	return &self, nil
 }

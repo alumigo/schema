@@ -52,10 +52,15 @@ func (this *Slice) New() reflect.Value {
 	return rv
 }
 
-func (this *Slice) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
+func (this *Slice) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	result, _ = NewSlice(reflect.SliceOf(this.element.FieldModify(skips, fn).Type()))
-	return
+	element, err := this.element.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
+
+	result, _ := NewSlice(reflect.SliceOf(element.Type()))
+	return result, nil
 }
 
 func (this *Slice) Traverse(fn Traverser) error {

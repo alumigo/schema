@@ -7,24 +7,25 @@ import (
 	"github.com/samber/lo"
 )
 
-func ReplaceTag(replacements map[string]string) func(reflect.StructField) reflect.StructField {
+func ReplaceTag(replacements map[string]string) func(reflect.StructField) (reflect.StructField, error) {
 
-	return func(field reflect.StructField) reflect.StructField {
+	return func(field reflect.StructField) (reflect.StructField, error) {
 
 		tags, err := structtag.Parse(string(field.Tag))
 		if err != nil {
-			// TODO FIX PANIC
-			panic(err)
+			return field, err
 		}
 
 		resultTags := map[string]*structtag.Tag{}
 
 		for _, tag := range tags.Tags() {
 
+			var existingTag *structtag.Tag
+
 			replacement, ok := replacements[tag.Key]
 			if ok {
 
-				existingTag, ok := resultTags[replacement]
+				existingTag, ok = resultTags[replacement]
 				if ok {
 					tag.Key = replacement
 					existingTag.Options = lo.Uniq(append(existingTag.Options, tag.Options...))
@@ -37,7 +38,7 @@ func ReplaceTag(replacements map[string]string) func(reflect.StructField) reflec
 
 			} else {
 
-				existingTag, ok := resultTags[tag.Key]
+				existingTag, ok = resultTags[tag.Key]
 				if ok {
 
 					tag.Key = existingTag.Key
@@ -55,14 +56,13 @@ func ReplaceTag(replacements map[string]string) func(reflect.StructField) reflec
 		for _, value := range resultTags {
 			err = finalTags.Set(value)
 			if err != nil {
-				// TODO FIX PANIC
-				panic(err)
+				return field, err
 			}
 
 		}
 
 		field.Tag = reflect.StructTag(finalTags.String())
-		return field
+		return field, nil
 
 	}
 }

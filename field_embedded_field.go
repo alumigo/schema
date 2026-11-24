@@ -87,11 +87,17 @@ func (this *EmbeddedField) Type() reflect.Type {
 	return this.field.Type()
 }
 
-func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
+func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
+
+	schema, err := this.field.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
 
 	self := *this
-	self.field = this.field.FieldModify(skips, fn).(Field)
-	return &self
+	self.field = schema.(Field)
+
+	return &self, nil
 }
 
 func (this *EmbeddedField) Traverse(fn Traverser) error {

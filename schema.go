@@ -28,7 +28,7 @@ type Schema interface {
 	// create reflection of pointer to value
 	New() reflect.Value
 
-	FieldModify([]reflect.Type, WithFieldParam) Schema
+	FieldModify([]reflect.Type, WithFieldParam) (Schema, error)
 	ConcreteNode() Schema
 
 	// Traverse option functions to the current Schema.
@@ -42,7 +42,7 @@ type AddressableOption interface {
 	Identifier() string
 	Apply(Schema) error
 }
-type WithFieldParam = func(reflect.StructField) reflect.StructField
+type WithFieldParam = func(reflect.StructField) (reflect.StructField, error)
 
 type Field interface {
 	ElementSchema

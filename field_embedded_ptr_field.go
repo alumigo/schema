@@ -108,11 +108,17 @@ func (this *EmbeddedPtrField) Element() Schema {
 	return this.element
 }
 
-func (this *EmbeddedPtrField) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
+func (this *EmbeddedPtrField) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
+
+	schema, err := this.field.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
 
 	self := *this
-	self.field = this.field.FieldModify(skips, fn).(Field)
-	return &self
+	self.field = schema.(Field)
+
+	return &self, nil
 }
 
 func (this *EmbeddedPtrField) Address(f reflect.Value) (addressable.Addressable, error) {

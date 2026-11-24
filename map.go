@@ -67,14 +67,27 @@ func (this *Map) New() reflect.Value {
 	return rv
 }
 
-func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
+func (this *Map) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	result, _ = NewMap(reflect.MapOf(
-		this.key.FieldModify(skips, fn).Type(),
-		this.element.FieldModify(skips, fn).Type(),
+	var schemaKey Schema
+	var schemaElement Schema
+	var err error
+
+	schemaKey, err = this.key.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
+	schemaElement, err = this.element.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
+
+	result, _ := NewMap(reflect.MapOf(
+		schemaKey.Type(),
+		schemaElement.Type(),
 	))
 
-	return
+	return result, nil
 }
 
 func (this *Map) Option(visitors ...Traverser) error {

@@ -41,9 +41,9 @@ func (this *Interface) New() reflect.Value {
 	return reflect.New(this.composeType.Type())
 }
 
-func (this *Interface) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
+func (this *Interface) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	return this
+	return this, nil
 
 }
 

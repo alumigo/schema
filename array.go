@@ -49,13 +49,19 @@ func (this *Array) New() reflect.Value {
 	return reflect.New(this.composeType.Type())
 }
 
-func (this *Array) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
+func (this *Array) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	result, _ = NewArray(reflect.ArrayOf(
+	element, err := this.element.FieldModify(skips, fn)
+	if err != nil {
+		return nil, err
+	}
+
+	result, _ := NewArray(reflect.ArrayOf(
 		this.size,
-		this.element.FieldModify(skips, fn).Type(),
+		element.Type(),
 	))
-	return
+
+	return result, nil
 }
 
 func (this *Array) ConcreteNode() Schema {

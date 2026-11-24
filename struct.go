@@ -92,22 +92,30 @@ func (this *Struct) Traverse(fn Traverser) error {
 
 }
 
-func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (result Schema) {
+func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
 	for _, skip := range skips {
+
 		if this.Type() == skip {
-			return this
+
+			return this, nil
 		}
 	}
 
 	fields := make([]reflect.StructField, 0, len(this.fields))
+
 	for _, field := range this.fields {
 
-		fields = append(fields, field.FieldModify(skips, fn).(Field).Field())
+		fieldMod, err := field.FieldModify(skips, fn)
+		if err != nil {
+			return nil, err
+		}
+
+		fields = append(fields, fieldMod.(Field).Field())
 	}
 
-	result, _ = NewStruct(reflect.StructOf(fields))
-	return
+	result, _ := NewStruct(reflect.StructOf(fields))
+	return result, nil
 }
 
 func (this *Struct) Address(f reflect.Value) (addressable.Addressable, error) {

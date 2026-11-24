@@ -59,9 +59,9 @@ func (this *Primitive) New() reflect.Value {
 	return reflect.New(this.reflectType)
 }
 
-func (this *Primitive) FieldModify(skips []reflect.Type, fn WithFieldParam) Schema {
+func (this *Primitive) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	return this
+	return this, nil
 
 }
 
