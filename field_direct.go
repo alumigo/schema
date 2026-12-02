@@ -92,6 +92,11 @@ func (this *FieldDirect) StructRef(target reflect.Value) any {
 
 }
 
+func (this *FieldDirect) FieldModifiable() bool {
+
+	return true
+}
+
 func (this *FieldDirect) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
 	node, err := this.element.FieldModify(skips, fn)

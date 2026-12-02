@@ -93,6 +93,11 @@ func (this *Embedded) StructRef(target reflect.Value) any {
 	return target.Field(this.index).Addr().Interface()
 }
 
+func (this *Embedded) FieldModifiable() bool {
+
+	return true
+}
+
 func (this *Embedded) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
 	node, err := this.element.FieldModify(skips, fn)
@@ -102,14 +107,7 @@ func (this *Embedded) FieldModify(skips []reflect.Type, fn WithFieldParam) (Sche
 
 	field := this.field
 	field.Type = node.Type()
-	field, err = fn(field)
-	if err != nil {
-		return nil, err
-	}
+	field.PkgPath = ""
 
-	self := *this
-	self.element = node
-	self.field = field
-
-	return &self, nil
+	return NewEmbedded(node.(*Struct), field)[0], nil
 }

@@ -1,6 +1,7 @@
 package schema
 
 import (
+	"errors"
 	"reflect"
 
 	"github.com/alumigo/schema/addressable"
@@ -87,17 +88,14 @@ func (this *EmbeddedField) Type() reflect.Type {
 	return this.field.Type()
 }
 
+func (this *EmbeddedField) FieldModifiable() bool {
+
+	return false
+}
+
 func (this *EmbeddedField) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema, error) {
 
-	schema, err := this.field.FieldModify(skips, fn)
-	if err != nil {
-		return nil, err
-	}
-
-	self := *this
-	self.field = schema.(Field)
-
-	return &self, nil
+	return nil, errors.New("embedded field is not modifiable")
 }
 
 func (this *EmbeddedField) Traverse(fn Traverser) error {

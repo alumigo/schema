@@ -4,8 +4,10 @@ go 1.27
 
 require (
 	github.com/fatih/structtag v1.2.0
+	github.com/goforj/godump v1.10.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
+	github.com/sanity-io/litter v1.5.8
 	github.com/stretchr/testify v1.12.1
 )
 

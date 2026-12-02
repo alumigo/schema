@@ -54,6 +54,7 @@ type Field interface {
 	StructField(reflect.Value) reflect.Value
 	Names() []string
 	SetNames(names []string)
+	FieldModifiable() bool
 }
 
 type StructSchema interface {

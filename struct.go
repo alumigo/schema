@@ -106,6 +106,10 @@ func (this *Struct) FieldModify(skips []reflect.Type, fn WithFieldParam) (Schema
 
 	for _, field := range this.fields {
 
+		if !field.FieldModifiable() {
+			continue
+		}
+
 		fieldMod, err := field.FieldModify(skips, fn)
 		if err != nil {
 			return nil, err
