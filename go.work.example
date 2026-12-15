@@ -1,0 +1,20 @@
+go 1.27
+
+use (
+	../binder
+	../container
+	../content_type
+	../conversion
+	../errors
+	../function
+	../http_binder
+	../http_server
+	../number
+	../openapi
+	../schema
+	../template
+	../translator
+	../types
+	../validator
+	../wrapper
+)
