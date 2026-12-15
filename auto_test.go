@@ -17,7 +17,7 @@ type TestStructWithSuper struct {
 
 func TestAuto(t *testing.T) {
 
-	t.Parallel()
+	//t.Parallel()
 
 	testCases := []struct {
 		name         string

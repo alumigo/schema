@@ -52,8 +52,8 @@ type Field interface {
 	StructRef(reflect.Value) any
 	Field() reflect.StructField
 	StructField(reflect.Value) reflect.Value
-	Names() []string
-	SetNames(names []string)
+	Names() []FieldName
+	SetNames(names []FieldName)
 	FieldModifiable() bool
 }
 
@@ -72,4 +72,9 @@ type ElementSchema interface {
 type MapSchema interface {
 	ElementSchema
 	Key() Schema
+}
+
+type FieldName struct {
+	Name   string
+	Labels []string
 }

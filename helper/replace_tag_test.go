@@ -74,8 +74,8 @@ func TestReplaceTag(t *testing.T) {
 
 			t.Parallel()
 
-			result := ReplaceTag(testCase.replaces)(testCase.tag)
-
+			result, err := ReplaceTag(testCase.replaces)(testCase.tag)
+			assert.NoError(t, err)
 			assert.Equal(t, testCase.expect, result)
 
 		})

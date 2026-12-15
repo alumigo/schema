@@ -53,12 +53,12 @@ func (this *EmbeddedField) Field() reflect.StructField {
 	return this.field.Field()
 }
 
-func (this *EmbeddedField) Names() []string {
+func (this *EmbeddedField) Names() []FieldName {
 
 	return this.field.Names()
 }
 
-func (this *EmbeddedField) SetNames(names []string) {
+func (this *EmbeddedField) SetNames(names []FieldName) {
 
 	this.field.SetNames(names)
 }

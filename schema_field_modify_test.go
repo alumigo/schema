@@ -19,9 +19,18 @@ type FileModifyEmbeddedSub2 struct {
 type FileModifyEmbeddedSub1 struct {
 	Private string `body:"private"`
 }
+type FileModifyEmbeddedSub2Ptr struct {
+	PublicPtr string `body:"publicPtr"`
+}
+
+type FileModifyEmbeddedSub1Ptr struct {
+	PrivatePtr string `body:"privatePtr"`
+}
 type FileModifyEmbedded struct {
 	FileModifyEmbeddedSub2
 	FileModifyEmbeddedSub1
+	*FileModifyEmbeddedSub2Ptr
+	*FileModifyEmbeddedSub1Ptr
 	Production bool `body:"production"`
 }
 
@@ -37,15 +46,28 @@ func TestJSONDefaultEncoderSegfault(t1 *testing.T) {
 
 		target := FileModifyMapped{
 			Embedded: FileModifyEmbedded{
+				FileModifyEmbeddedSub2Ptr: &FileModifyEmbeddedSub2Ptr{
+					PublicPtr: "publicPtr",
+				},
+				FileModifyEmbeddedSub1Ptr: &FileModifyEmbeddedSub1Ptr{
+					PrivatePtr: "privatePtr",
+				},
 				Public:     "public",
 				Private:    "private",
 				Production: true,
 			},
 			EmbeddedPtr: &FileModifyEmbedded{
+				FileModifyEmbeddedSub2Ptr: &FileModifyEmbeddedSub2Ptr{
+					PublicPtr: "publicPtr",
+				},
+				FileModifyEmbeddedSub1Ptr: &FileModifyEmbeddedSub1Ptr{
+					PrivatePtr: "privatePtr",
+				},
 				Public:     "public",
 				Private:    "private",
 				Production: true,
 			},
+
 			Data: map[string]string{"a": "a"},
 		}
 
@@ -82,11 +104,23 @@ func TestJSONDefaultEncoderSegfault(t1 *testing.T) {
 
 		target := &FileModifyMapped{
 			Embedded: FileModifyEmbedded{
+				FileModifyEmbeddedSub2Ptr: &FileModifyEmbeddedSub2Ptr{
+					PublicPtr: "publicPtr",
+				},
+				FileModifyEmbeddedSub1Ptr: &FileModifyEmbeddedSub1Ptr{
+					PrivatePtr: "privatePtr",
+				},
 				Public:     "public",
 				Private:    "private",
 				Production: true,
 			},
 			EmbeddedPtr: &FileModifyEmbedded{
+				FileModifyEmbeddedSub2Ptr: &FileModifyEmbeddedSub2Ptr{
+					PublicPtr: "publicPtr",
+				},
+				FileModifyEmbeddedSub1Ptr: &FileModifyEmbeddedSub1Ptr{
+					PrivatePtr: "privatePtr",
+				},
 				Public:     "public",
 				Private:    "private",
 				Production: true,

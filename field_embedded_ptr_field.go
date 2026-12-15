@@ -59,12 +59,12 @@ func (this *EmbeddedPtrField) Field() reflect.StructField {
 	return this.field.Field()
 }
 
-func (this *EmbeddedPtrField) Names() []string {
+func (this *EmbeddedPtrField) Names() []FieldName {
 
 	return this.field.Names()
 }
 
-func (this *EmbeddedPtrField) SetNames(names []string) {
+func (this *EmbeddedPtrField) SetNames(names []FieldName) {
 
 	this.field.SetNames(names)
 }
@@ -127,6 +127,12 @@ func (this *EmbeddedPtrField) Address(f reflect.Value) (addressable.Addressable,
 }
 
 func (this *EmbeddedPtrField) StructField(f reflect.Value) reflect.Value {
+
+	//if !f.CanAddr() {
+	//	ptrTo := reflect.New(f.Type())
+	//	ptrTo.Elem().Set(f)
+	//	f = ptrTo.Elem()
+	//}
 
 	mainStruct := f.Field(this.index)
 	if mainStruct.IsNil() {

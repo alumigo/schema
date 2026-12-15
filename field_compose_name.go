@@ -2,26 +2,30 @@ package schema
 
 import (
 	"reflect"
-	"slices"
 )
 
 type FieldComposeName struct {
-	names []string
+	names []FieldName
 }
 
 func NewFieldComposeName(field reflect.StructField) *FieldComposeName {
 
 	return &FieldComposeName{
-		names: []string{field.Name},
+		names: []FieldName{
+			{
+				Name:   field.Name,
+				Labels: []string{"name"},
+			},
+		},
 	}
 }
 
-func (this *FieldComposeName) Names() []string {
+func (this *FieldComposeName) Names() []FieldName {
 
 	return this.names
 }
 
-func (this *FieldComposeName) SetNames(names []string) {
+func (this *FieldComposeName) SetNames(names []FieldName) {
 
-	this.names = slices.Clip(names)
+	this.names = names
 }

@@ -59,7 +59,7 @@ func TestAddressableField(t *testing.T) {
 
 		for _, f := range field.Names() {
 
-			result[f] = a.Value()
+			result[f.Name] = a.Value()
 		}
 		return nil
 	}))

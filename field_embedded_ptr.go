@@ -95,7 +95,7 @@ func (this *EmbeddedPtr) FieldModify(skips []reflect.Type, fn WithFieldParam) (S
 	field.Type = node.Type()
 	field.PkgPath = ""
 
-	return NewEmbedded(node.(*Struct), field)[0], nil
+	return NewEmbeddedPtr(node.(*Pointer).Element().(*Struct), field)[0], nil
 }
 
 func (this *EmbeddedPtr) StructRef(c reflect.Value) any {
